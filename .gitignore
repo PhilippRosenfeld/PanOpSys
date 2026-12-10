@@ -28,6 +28,7 @@ logs/
 *.env
 application-local.properties
 application-prod.properties
+arduino_secrets.h
 
 node_modules/
 package.json
