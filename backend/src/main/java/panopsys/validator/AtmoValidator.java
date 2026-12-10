@@ -25,17 +25,18 @@ public class AtmoValidator {
     }
 
     if (atmoDTO.temp() < -30 ||  atmoDTO.temp() > 100) {
-      LOG.warn("Unreasonable temp reading: {}", atmoDTO.temp());
+      validationErrors.add("Unreasonable temp reading: " + atmoDTO.temp());
     }
     if (atmoDTO.pressure() < 800 ||  atmoDTO.pressure() > 1200) {
-      LOG.warn("Unreasonable pressure reading: {}", atmoDTO.pressure());
+      validationErrors.add("Unreasonable pressure reading: " + atmoDTO.pressure());
     }
     if (atmoDTO.humidity() < 0 ||  atmoDTO.humidity() > 150) {
-      LOG.warn("Unreasonable humidity reading: {}", atmoDTO.humidity());
+      validationErrors.add("Unreasonable humidity reading: " + atmoDTO.humidity());
     }
 
 
     if (validationErrors.size() > 0) {
+      LOG.warn("Rejected reading: {}", validationErrors);
       throw new ValidationException("Validation for atmo post failed.", validationErrors);
     }
 
